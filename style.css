@@ -1,0 +1,88 @@
+ body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: url('./stars.png') black no-repeat center center/cover;
+            overflow: hidden;
+        }
+        .sun {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, #fffd00, #ff8c00);
+            border-radius: 50%;
+            z-index: 10;
+            animation: sun-glow-pulse 3s infinite alternate ease-in-out;
+        }
+
+        @keyframes sun-glow-pulse {
+            from {
+                box-shadow: 0 0 40px #ff8c00, 0 0 20px #fffd00;
+                transform: scale(1);
+            }
+            to {
+                box-shadow: 0 0 80px #ff4500, 0 0 120px #ff8c00;
+                transform: scale(1.05);
+            }
+        }
+
+        .earth {
+            position: absolute;
+            width: 350px; 
+            height: 350px;
+            border-radius: 50%;
+            border: 1px rgba(255, 255, 255, 0.1) dashed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: rotate-system 20s linear infinite;
+        }
+        .earth-system {
+            position: absolute;
+            left: -25px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+        }
+
+        .img-earth {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin: 5px;
+            /* animation: rotate-system 5s linear infinite; */
+        }
+        .moon-orbit {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            top: 50%;
+            left: 50%;
+            margin-top: -40px; 
+            margin-left: -40px;
+            border-radius: 50%;
+            animation: rotate-system 3s linear infinite; 
+        }
+
+        .moon-dot {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 12px;
+            height: 12px;
+            background-color: #ddd;
+            border-radius: 50%;
+            box-shadow: 0 0 8px white;
+            transform: translateX(-50%);
+        }
+        @keyframes rotate-system {
+            from { 
+                transform: rotate(0deg); 
+            }
+            to {
+                 transform: rotate(350deg);
+                 }
+        }
